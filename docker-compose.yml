@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: aroguard-postgres
+    environment:
+      POSTGRES_USER: aroguard
+      POSTGRES_PASSWORD: aroguard_dev
+      POSTGRES_DB: aroguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aroguard -d aroguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
