@@ -34,3 +34,10 @@ build/
 
 ### Docker data ###
 data/
+
+### Local secrets and environment files ###
+.env
+.env.*
+secrets/
+*.pem
+*.key
